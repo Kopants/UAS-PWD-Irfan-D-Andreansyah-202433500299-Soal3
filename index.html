@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Perhitungan Gaji Karyawan</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function hitungGaji() {
+            // Input
+            let gajiPokok = parseFloat(document.getElementById('gaji_pokok').value) || 0;
+            let jamLembur = parseFloat(document.getElementById('jam_lembur').value) || 0;
+
+            let totalLembur = jamLembur * 20000;
+
+            let gajiKotor = gajiPokok + totalLembur;
+
+            // potongan pajak berdasarkan gaji kotor
+            let persenPajak = 0;
+            if (gajiKotor < 5000000) {
+                persenPajak = 0.05; // 5%
+            } else if (gajiKotor >= 5000000 && gajiKotor <= 10000000) {
+                persenPajak = 0.10; // 10%
+            } else {
+                persenPajak = 0.15; // 15%
+            }
+
+            let pajak = gajiKotor * persenPajak;
+
+            let gajiBersih = gajiKotor - pajak;
+
+            // output
+            document.getElementById('res_gaji_pokok').innerHTML = "Rp " + gajiPokok.toLocaleString();
+            document.getElementById('res_total_lembur').innerHTML = "Rp " + totalLembur.toLocaleString();
+            document.getElementById('res_gaji_kotor').innerHTML = "Rp " + gajiKotor.toLocaleString();
+            document.getElementById('res_pajak').innerHTML = "Rp " + pajak.toLocaleString();
+            document.getElementById('res_gaji_bersih').innerHTML = "Rp " + gajiBersih.toLocaleString();
+        }
+    </script>
+</head>
+<body class="form-container">
+    <div class="form-inner-box">
+        <h2 class="center">Hitung Gaji Karyawan</h2>
+        
+        <div class="form-group">
+            <label>Gaji Pokok (Rp)</label>
+            <input type="number" id="gaji_pokok" placeholder="Contoh: 5000000">
+        </div>
+        
+        <div class="form-group">
+            <label>Jumlah Jam Lembur</label>
+            <input type="number" id="jam_lembur" placeholder="Contoh: 20">
+        </div>
+        
+        <button class="btn-submit" onclick="hitungGaji()">Hitung Gaji</button>
+
+        <hr style="margin: 20px 0;">
+
+        <div id="output-gaji">
+            <p>Gaji Pokok: <span id="res_gaji_pokok">-</span></p>
+            <p>Total Gaji Lembur: <span id="res_total_lembur">-</span></p>
+            <p>Gaji Kotor: <span id="res_gaji_kotor">-</span></p>
+            <p>Pajak Penghasilan: <span id="res_pajak">-</span></p>
+            <p><strong>Gaji Bersih: <span id="res_gaji_bersih">-</span></strong></p>
+        </div>
+    </div>
+</body>
+</html>
